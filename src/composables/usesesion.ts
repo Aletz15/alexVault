@@ -1,4 +1,4 @@
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import type { User } from '../interfaces/user.interface'
 
 // Estas variables están FUERA de la función a propósito: así todos los componentes
@@ -7,6 +7,9 @@ import type { User } from '../interfaces/user.interface'
 
 // Usuario con sesión iniciada (null = modo invitado)
 const usuarioActual = ref<User | null>(null)
+
+//true para el admin
+const esAdmin = computed(() => usuarioActual.value?.rol === 'admin')
 
 // Ventana de inicio de sesión / registro
 const authAbierto = ref(false)
@@ -26,6 +29,15 @@ export const useSesion = () => {
     authAbierto.value = true
   }
 
+  function avisarCalendario(){
+    mensajeAuth.value = 'Debes iniciar sesion o registrarte para poder comprar'
+    authAbierto.value = true
+  }
+  function avisarCarrito(){
+    mensajeAuth.value = 'Debes iniciar sesion o registrarte para ver tu carrito'
+    authAbierto.value = true
+  }
+
   function cerrarAuth() {
     authAbierto.value = false
   }
@@ -42,10 +54,13 @@ export const useSesion = () => {
 
   return {
     usuarioActual,
+    esAdmin,
     authAbierto,
     mensajeAuth,
     abrirAuth,
     avisarLogin,
+    avisarCalendario,
+    avisarCarrito,
     cerrarAuth,
     iniciarSesion,
     cerrarSesion,

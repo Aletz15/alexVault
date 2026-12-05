@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
+import PrecioDescuento from './PrecioTag.vue'
 import { hasVideo } from '../data/games'
 
 const props = defineProps<{
@@ -7,11 +8,20 @@ const props = defineProps<{
   games: any[]
   backgroundImage: string
   titleFont: string
+  juegoInicial?: string
 }>()
 
+// Si llega un juego inicial (al volver desde el detalle) empieza en ese juego; si no, en el primero
+let inicio = 0
+for (let i = 0; i < props.games.length; i++) {
+  if (props.games[i].id === props.juegoInicial) {
+    inicio = i
+  }
+}
+
 // en que posicion del arreglo va y guardar posicion y objeto
-const currentIndex = ref(0)
-const currentGame = ref(props.games[0])
+const currentIndex = ref(inicio)
+const currentGame = ref(props.games[inicio])
 
 // referencia directa al <video> del HTML para poder llamar a .play() / .pause()
 const videoRef = ref<HTMLVideoElement | null>(null)
@@ -146,7 +156,12 @@ onBeforeUnmount(() => {
 
           <div class="carousel__card-footer">
             <span>Fecha de lanzamiento: {{ currentGame.releaseDate }}</span>
-            <span class="carousel__price">{{ currentGame.price }}</span>
+            <PrecioDescuento
+              :price="currentGame.price"
+              :descuento="currentGame.descuento"
+              caja
+              class="carousel__price"
+            />
           </div>
         </RouterLink>
 
@@ -184,7 +199,7 @@ onBeforeUnmount(() => {
   font-family: Arial, sans-serif;
   min-height: 88.9svh;
 }
-
+ 
 .carousel__inner {
   position: relative;
   z-index: 1;
@@ -192,7 +207,7 @@ onBeforeUnmount(() => {
   margin: 0 auto;
   padding: 100px 20px 40px;
 }
-
+ 
 .carousel__backdrop {
   position: absolute;
   inset: 0;
@@ -203,7 +218,7 @@ onBeforeUnmount(() => {
   filter: blur(5px) brightness(0.45) saturate(1.3);
   transform: scale(1.15);
   transition: background-image 0.6s ease;
-
+ 
   /* Gradiente */
   -webkit-mask-image: linear-gradient(
     to bottom,
@@ -218,7 +233,7 @@ onBeforeUnmount(() => {
     rgba(0, 0, 0, 0) 100%
   );
 }
-
+ 
 .carousel__title {
   position: relative;
   z-index: 1;
@@ -228,7 +243,7 @@ onBeforeUnmount(() => {
   margin-bottom: 56px;
   color: #ffffff;
 }
-
+ 
 .carousel__stage {
   position: relative;
   z-index: 1;
@@ -236,7 +251,7 @@ onBeforeUnmount(() => {
   align-items: stretch;
   gap: 12px;
 }
-
+ 
 .carousel__arrow {
   background: transparent;
   border: none;
@@ -244,7 +259,7 @@ onBeforeUnmount(() => {
   font-size: 1.6rem;
   cursor: pointer;
 }
-
+ 
 .carousel__preview {
   position: relative;
   flex: 2;
@@ -254,7 +269,7 @@ onBeforeUnmount(() => {
   height: 420px;
   box-sizing: border-box;
 }
-
+ 
 .carousel__media {
   position: absolute;
   inset: 0;
@@ -264,7 +279,7 @@ onBeforeUnmount(() => {
   cursor: pointer;
   display: block;
 }
-
+ 
 .carousel__badge {
   position: absolute;
   top: 12px;
@@ -274,7 +289,7 @@ onBeforeUnmount(() => {
   font-size: 0.8rem;
   border-radius: 2px;
 }
-
+ 
 .carousel__card {
   flex: 1;
   height: 420px;
@@ -290,7 +305,7 @@ onBeforeUnmount(() => {
   text-decoration: none;
   color: inherit;
 }
-
+ 
 .carousel__card-image {
   width: 100%;
   aspect-ratio: 460 / 215;
@@ -298,7 +313,7 @@ onBeforeUnmount(() => {
   display: block;
   border-radius: 3px;
 }
-
+ 
 .carousel__card-tags {
   display: flex;
   flex-wrap: wrap;
@@ -306,7 +321,7 @@ onBeforeUnmount(() => {
   max-height: 66px;
   overflow: hidden;
 }
-
+ 
 .carousel__tag {
   background: rgba(103, 193, 245, 0.15);
   color: #67c1f5;
@@ -314,7 +329,7 @@ onBeforeUnmount(() => {
   padding: 4px 8px;
   border-radius: 2px;
 }
-
+ 
 .carousel__card-description {
   font-size: 0.85rem;
   line-height: 1.4;
@@ -324,7 +339,7 @@ onBeforeUnmount(() => {
   -webkit-line-clamp: 3;
   overflow: hidden;
 }
-
+ 
 .carousel__card-footer {
   margin-top: auto;
   display: flex;
@@ -334,19 +349,19 @@ onBeforeUnmount(() => {
   font-size: 0.8rem;
   min-height: 34px;
 }
-
+ 
 .carousel__card-footer span:first-child {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
 }
-
+ 
 .carousel__price {
   color: #a4d007;
   font-weight: bold;
 }
-
+ 
 .carousel__dots {
   position: relative;
   z-index: 1;
@@ -355,7 +370,7 @@ onBeforeUnmount(() => {
   gap: 6px;
   margin-top: 20px;
 }
-
+ 
 .carousel__dot {
   width: 9px;
   height: 9px;
@@ -364,11 +379,11 @@ onBeforeUnmount(() => {
   background: #3c4a58;
   cursor: pointer;
 }
-
+ 
 .carousel__dot--active {
   background: #66c0f4;
 }
-
+ 
 .carousel_autoplay {
   position: relative;
   z-index: 1;
@@ -380,16 +395,54 @@ onBeforeUnmount(() => {
   font-size: 0.8rem;
   color: #8f98a0;
 }
-
+ 
 .carousel_autoplay span{
     position: absolute;
     left:50%;
     transform: translateX(-50%);
 }
-
+ 
 @media (max-width: 800px) {
   .carousel__stage {
     flex-direction: column;
+  }
+}
+ 
+/* Celulares: video arriba, tarjeta debajo y las dos flechas juntas al final */
+@media (max-width: 700px) {
+  .carousel__inner {
+    padding: 60px 12px 30px;
+  }
+ 
+  .carousel__title {
+    font-size: 2rem;
+    margin-bottom: 24px;
+  }
+ 
+  .carousel__stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+ 
+  .carousel__preview {
+    grid-column: 1 / -1;
+    order: 1;
+    flex: none;
+    height: 220px;
+  }
+ 
+  .carousel__card {
+    grid-column: 1 / -1;
+    order: 2;
+    height: auto;
+  }
+ 
+  .carousel__stage .carousel__arrow:first-child {
+    order: 3;
+  }
+ 
+  .carousel__stage .carousel__arrow:last-child {
+    order: 4;
   }
 }
 </style>

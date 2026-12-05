@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref, watch } from 'vue'
 import type { ChatMessage } from '../../interfaces/chatmessage.interface.ts'
 import ChatBubble from './ChatBubble.vue'
 
@@ -6,11 +7,27 @@ interface Props {
   messages: ChatMessage[]
 }
 
-defineProps<Props>()
+const props = defineProps<Props>()
+
+// Referencia al contenedor que tiene el scroll
+const chatRef = ref<HTMLDivElement | null>(null)
+
+// Cada vez que llega un mensaje nuevo, baja el scroll hasta el final
+watch(
+  () => props.messages.length,
+  () => {
+    setTimeout(() => {
+      chatRef.value?.scrollTo({
+        top: chatRef.value.scrollHeight,
+        behavior: 'smooth',
+      })
+    }, 100)
+  },
+)
 </script>
 
 <template>
-  <div class="chat-messages">
+  <div ref="chatRef" class="chat-messages">
     <div class="chat-messages__list">
       <ChatBubble
         v-for="message in messages"

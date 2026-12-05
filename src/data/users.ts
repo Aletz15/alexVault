@@ -9,9 +9,21 @@ const users: User[] = [
         apellido:'Gomez',
         username: 'alex',
         fNacimiento: '2002-10-01',
-        correo: 'alejandrogoga15@gmail.com',
+        correo: 'alex@gmail.com',
         numero: '9995343349',
         contraseña: '123456',
+        rol: 'admin'
+    },
+        {
+        id:2,
+        nombre:'Pepe',
+        apellido:'Garcia',
+        username: 'Pepe',
+        fNacimiento: '2002-11-01',
+        correo: 'pepe@gmail.com',
+        numero: '9995343348',
+        contraseña: '123456',
+        rol: 'usuario'
     },
 ]
 
@@ -42,6 +54,7 @@ export const registroUser = ({
         correo: correo.trim(),
         numero: numero.trim(),
         contraseña,
+        rol: 'usuario'
     }
 
     users.push(newUser)

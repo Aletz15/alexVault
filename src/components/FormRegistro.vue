@@ -23,6 +23,9 @@ const registroForm = reactive<RegistroForm>({
 const error = ref('')
 const registrado = ref(false)
 
+//mostrar la contraseña como paginaspro
+const mostrarContraseña = ref(false)
+
 // Fecha de hoy en 'YYYY-MM-DD' para que no se pueda elegir una fecha futura
 const hoy = new Date().toISOString().slice(0, 10)
 
@@ -44,7 +47,7 @@ function validar(): string {
   if (!/^\S+@\S+\.\S+$/.test(correo.trim())) return 'El correo no es válido'
   if (!/^\d{10}$/.test(numero.trim())) return 'El teléfono debe tener 10 dígitos'
   if (fNacimiento > hoy) return 'La fecha de nacimiento no puede ser futura'
-  if (contraseña.length < 6) return 'La contraseña debe tener al menos 6 caracteres'
+  if (contraseña.length < 8) return 'La contraseña debe tener al menos 8 caracteres'
   return ''
 }
 
@@ -71,7 +74,7 @@ function enviar() {
 
   <!-- FORMULARIO -->
    <form v-else class="model__form" @submit.prevent="enviar">
-    <h2 class="modal__title">Crear Cuenta</h2>
+    <h2 class="model__title">Crear Cuenta</h2>
 
     <div class="modal__row">
       <label class="modal__field">Nombre
@@ -99,7 +102,15 @@ function enviar() {
     </label>
 
     <label class="modal__field">Contraseña
-      <input v-model="registroForm.contraseña" type="password"  />
+      <span class="contraseña">
+        <input v-model="registroForm.contraseña" :type="mostrarContraseña ? 'text' : 'password'"  />
+        <button type="button" class="contraseña__ojo" :title="mostrarContraseña ? 'Ocultar contraseña' : 'Mostrar Contraseña'" @click="mostrarContraseña = !mostrarContraseña">
+
+        <!-- ojo tachado se puede ver-->
+         <img class="contraseña__icono" :src="mostrarContraseña ? '/icons/ojo-tachado.png' : '/icons/ojo.png'" alt=""/>
+        </button>
+      </span>
+      <small class="contraseña__ayuda">Mínimo 8 caracteres, con una mayúscula, un número y un símbolo (ej. 4Gu1la+)</small>
     </label>
 
     <p v-if="error" class="modal__error">{{ error }}</p>
@@ -111,3 +122,55 @@ function enviar() {
     </p>
    </form>
 </template>
+
+<style scoped>
+/* Contenedor del campo de contraseña: el ojito va encima, a la derecha del campo */
+.contraseña {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+ 
+.contraseña input {
+  flex: 1;
+  min-width: 0;
+  padding-right: 44px; /* deja espacio para que el texto no quede debajo del ojito */
+  box-sizing: border-box;
+}
+ 
+.contraseña__ojo {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+ 
+/* La imagen del ojo es blanca: opacity la deja grisácea y al pasar el mouse se ve completa */
+.contraseña__icono {
+  display: block;
+  width: 20px;
+  height: 20px;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+ 
+.contraseña__ojo:hover .contraseña__icono {
+  opacity: 1;
+}
+ 
+.contraseña__ayuda {
+  display: block;
+  margin-top: 6px;
+  color: #8f98a0;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+</style>
+ 

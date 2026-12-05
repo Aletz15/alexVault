@@ -4,6 +4,7 @@ import { ref } from 'vue'
 import ChatMessages from './ChatMessages.vue'
 import MessageBox from './MessageBox.vue'
 import { useChat } from '../../composables/usechat'
+import { preguntasRapidas } from '../../data/soporte'
 
 // El estado y las funciones del chat vienen del composable
 const { messages, escribiendo, onMessage } = useChat()
@@ -29,6 +30,19 @@ function alternarChat() {
         </header>
 
         <ChatMessages :messages="messages" />
+        <!-- Preguntas rápidas: solo se ven al abrir el chat (cuando solo está el saludo). Al tocar una se envía como mensaje -->
+        <div v-if="messages.length === 1" class="chat-preguntas">
+          <button
+            v-for="pregunta in preguntasRapidas"
+            :key="pregunta"
+            type="button"
+            class="chat-preguntas__chip"
+            @click="onMessage(pregunta)"
+          >
+            {{ pregunta }}
+          </button>
+        </div>
+
         <!-- notacion kebab-case del prof: sendMessage se escucha como @send-message -->
         <MessageBox @send-message="onMessage($event)" />
       </section>
@@ -118,6 +132,31 @@ function alternarChat() {
 
 .chat-panel__close:hover {
   color: #ffffff;
+}
+
+/* Fila de preguntas rápidas con scroll horizontal */
+.chat-preguntas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 16px 0;
+  background: #131a24;
+}
+
+.chat-preguntas__chip {
+  background: none;
+  border: 1px solid #2f4257;
+  border-radius: 14px;
+  color: #66c0f4;
+  font-size: 0.75rem;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.chat-preguntas__chip:hover {
+  background: #66c0f4;
+  color: #0f141c;
 }
 
 /* Animación al abrir / cerrar */

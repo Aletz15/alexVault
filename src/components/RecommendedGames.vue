@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // Fila de juegos "mejor puntuados" para la sección Novedades.
+import PrecioCaja from './PrecioCaja.vue' // NUEVO: caja de precio bajo cada portada
 
 defineProps<{
   games: any[]
@@ -23,6 +24,14 @@ defineProps<{
           <img class="recommended__thumb" :src="game.cover" :alt="game.title" />
         </div>
 
+        <!-- NUEVO: caja de precio de todo el ancho de la portada, con el precio centrado -->
+        <PrecioCaja
+          class="recommended__precio"
+          :price="game.price"
+          :descuento="game.descuento"
+          compacto
+        />
+
         <!-- Tarjeta que aparece al pasar el mouse por encima -->
         <div class="recommended__hover">
           <img class="recommended__hover-cover" :src="game.cover" :alt="game.title" />
@@ -44,18 +53,33 @@ defineProps<{
 .recommended {
   position: relative;
   z-index: 1;
+  width: 100%;
   max-width: 1300px;
   margin: 0 auto;
   padding: 0 20px 60px;
+  /* NUEVO: con border-box mide lo mismo que las otras secciones del inicio y queda alineado con ellas */
+  box-sizing: border-box;
 }
 
 .recommended__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: #ffffff;
   font-family: Arial, sans-serif;
   font-size: 1.4rem;
   font-weight: 700;
   margin: 0 0 16px;
   text-align: left;
+}
+
+/* Barrita de color a la izquierda del título, igual que en las otras secciones */
+.recommended__title::before {
+  content: '';
+  width: 4px;
+  height: 1.1em;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #66c0f4, #1a9fff);
 }
 
 .recommended__row {
@@ -66,9 +90,9 @@ defineProps<{
 
 .recommended__item {
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
   flex: 0 0 180px;
-  height: 100px;
   padding: 0;
   border: none;
   border-radius: 4px;
@@ -81,9 +105,21 @@ defineProps<{
 /* Div para que se vea el contenedor de la minitarjeta*/
 .recommended__thumb-wrap {
   width: 100%;
-  height: 100%;
+  height: 100px;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition: box-shadow 0.2s ease;
+}
+
+.recommended__item:hover .recommended__thumb-wrap {
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.55);
+}
+
+/* NUEVO: la caja de precio queda pegada debajo de la portada */
+.recommended__precio {
+  font-size: 0.75rem;
+  border-radius: 0 0 6px 6px;
 }
 
 .recommended__thumb {

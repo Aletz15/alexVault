@@ -3,6 +3,7 @@
 // Lee el carrito directo del composable, ya no recibe props del padre.
 import { ref } from 'vue'
 import { useCarrito } from '../composables/usecarrito'
+import { formatoMX } from '../data/carrito'
 
 const { carrito: juegos, total, quitarDelCarrito, vaciarCarrito, comprarCarrito } = useCarrito()
 
@@ -69,7 +70,7 @@ function comprar() {
         <aside class="total-box">
           <div class="total-box__row">
             <span>Total estimado</span>
-            <span class="total-box__amount">Mex$ {{ total.toFixed(2) }}</span>
+            <span class="total-box__amount">{{ formatoMX(total) }}</span>
           </div>
           <p class="total-box__note">
             Los impuestos de venta se calcularán durante el pago (si es aplicable).

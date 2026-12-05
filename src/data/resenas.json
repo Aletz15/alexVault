@@ -1,0 +1,290 @@
+[
+  {
+    "id": 1,
+    "juegoId": "backrooms",
+    "usuario": "maria_g",
+    "estrellas": 5,
+    "comentario": "Los pasillos infinitos me tuvieron con los nervios de punta. Cada esquina parece esconder algo.",
+    "fecha": "2026-09-14"
+  },
+  {
+    "id": 2,
+    "juegoId": "backrooms",
+    "usuario": "jota99",
+    "estrellas": 4,
+    "comentario": "La luz parpadeante y el sonido ambiental hacen casi todo el trabajo. Muy inquietante de principio a fin.",
+    "fecha": "2026-10-02"
+  },
+  {
+    "id": 3,
+    "juegoId": "backrooms",
+    "usuario": "luna.r",
+    "estrellas": 3,
+    "comentario": "Me gustó la propuesta, aunque tras varias partidas los niveles se sienten bastante parecidos entre sí.",
+    "fecha": "2026-10-21"
+  },
+  {
+    "id": 4,
+    "juegoId": "dbd",
+    "usuario": "carlos_mx",
+    "estrellas": 5,
+    "comentario": "Ninguna partida es igual a otra. Los asesinos cambian por completo la forma de jugar.",
+    "fecha": "2026-08-30"
+  },
+  {
+    "id": 5,
+    "juegoId": "dbd",
+    "usuario": "sofi_gamer",
+    "estrellas": 4,
+    "comentario": "Escapar por los pelos cuando el equipo se coordina es una sensación genial. Al principio cuesta entender todo.",
+    "fecha": "2026-09-18"
+  },
+  {
+    "id": 6,
+    "juegoId": "dbd",
+    "usuario": "nico_dev",
+    "estrellas": 4,
+    "comentario": "Las builds con perks dan muchísimo juego. Me encanta probar combinaciones raras.",
+    "fecha": "2026-11-03"
+  },
+  {
+    "id": 7,
+    "juegoId": "halloween",
+    "usuario": "pau.lopez",
+    "estrellas": 4,
+    "comentario": "Acechar como Michael Myers se siente fiel a la película y da gusto jugarlo.",
+    "fecha": "2026-09-25"
+  },
+  {
+    "id": 8,
+    "juegoId": "halloween",
+    "usuario": "rodrigoZ",
+    "estrellas": 3,
+    "comentario": "Tiene buen ambiente de terror, pero algunas rondas llegan a sentirse repetitivas.",
+    "fecha": "2026-10-11"
+  },
+  {
+    "id": 9,
+    "juegoId": "halloween",
+    "usuario": "valeria_k",
+    "estrellas": 5,
+    "comentario": "La música hace que cada persecución suba de tensión. Ideal para una noche de octubre.",
+    "fecha": "2026-10-30"
+  },
+  {
+    "id": 10,
+    "juegoId": "phasmo",
+    "usuario": "dani_h",
+    "estrellas": 5,
+    "comentario": "Investigar fantasmas en grupo es una experiencia única. Los gritos de mis amigos no tienen precio.",
+    "fecha": "2026-08-22"
+  },
+  {
+    "id": 11,
+    "juegoId": "phasmo",
+    "usuario": "andrea_vz",
+    "estrellas": 5,
+    "comentario": "El reconocimiento de voz hace que cada cacería se sienta real. De verdad da miedo.",
+    "fecha": "2026-09-09"
+  },
+  {
+    "id": 12,
+    "juegoId": "phasmo",
+    "usuario": "eduardo_m",
+    "estrellas": 4,
+    "comentario": "Muy divertido cuando el equipo se organiza; solo lo jugaría acompañado si te asustas fácil.",
+    "fecha": "2026-10-17"
+  },
+  {
+    "id": 13,
+    "juegoId": "re",
+    "usuario": "fer.castillo",
+    "estrellas": 5,
+    "comentario": "La tensión de cada pasillo oscuro está muy lograda. Siempre dudas si avanzar o retroceder.",
+    "fecha": "2026-10-05"
+  },
+  {
+    "id": 14,
+    "juegoId": "re",
+    "usuario": "gabo_play",
+    "estrellas": 4,
+    "comentario": "Se ve espectacular y las municiones escasas te obligan a pensar cada disparo.",
+    "fecha": "2026-10-19"
+  },
+  {
+    "id": 15,
+    "juegoId": "re",
+    "usuario": "hector88",
+    "estrellas": 4,
+    "comentario": "Un regreso muy digno de la saga. Pediría un poco más de variedad en los enemigos.",
+    "fecha": "2026-11-07"
+  },
+  {
+    "id": 16,
+    "juegoId": "sub2",
+    "usuario": "isa_bell",
+    "estrellas": 5,
+    "comentario": "Explorar las profundidades es hermoso y angustiante a partes iguales. Siempre quiero bajar un poco más.",
+    "fecha": "2026-09-12"
+  },
+  {
+    "id": 17,
+    "juegoId": "sub2",
+    "usuario": "javier_t",
+    "estrellas": 4,
+    "comentario": "Hay muchísimo por construir y descubrir. La soledad del océano está muy bien transmitida.",
+    "fecha": "2026-10-08"
+  },
+  {
+    "id": 18,
+    "juegoId": "sub2",
+    "usuario": "karla.mx",
+    "estrellas": 4,
+    "comentario": "Una propuesta de supervivencia sólida; se disfruta aún más si se juega en compañía.",
+    "fecha": "2026-11-01"
+  },
+  {
+    "id": 19,
+    "juegoId": "wind-waker",
+    "usuario": "leo_arcade",
+    "estrellas": 5,
+    "comentario": "Su estilo visual sigue luciendo precioso. Navegar de isla en isla es relajante y emocionante.",
+    "fecha": "2026-08-28"
+  },
+  {
+    "id": 20,
+    "juegoId": "wind-waker",
+    "usuario": "monse_r",
+    "estrellas": 5,
+    "comentario": "Una aventura completísima, con personajes entrañables y una música que se queda contigo.",
+    "fecha": "2026-09-21"
+  },
+  {
+    "id": 21,
+    "juegoId": "wind-waker",
+    "usuario": "nadia_h",
+    "estrellas": 4,
+    "comentario": "Me encanta su historia y su arte, aunque algunos viajes largos por el mar se sienten lentos.",
+    "fecha": "2026-10-14"
+  },
+  {
+    "id": 22,
+    "juegoId": "zelda-botw",
+    "usuario": "oscar_lg",
+    "estrellas": 5,
+    "comentario": "La libertad para explorar es increíble: casi cualquier montaña se puede escalar.",
+    "fecha": "2026-08-19"
+  },
+  {
+    "id": 23,
+    "juegoId": "zelda-botw",
+    "usuario": "paola_sk",
+    "estrellas": 5,
+    "comentario": "Cada colina esconde algo nuevo. Pasé horas ignorando la historia principal y no me aburrí.",
+    "fecha": "2026-09-30"
+  },
+  {
+    "id": 24,
+    "juegoId": "zelda-botw",
+    "usuario": "quique77",
+    "estrellas": 4,
+    "comentario": "Un mundo enorme y muy bonito. Las armas se rompen demasiado rápido para mi gusto.",
+    "fecha": "2026-10-26"
+  },
+  {
+    "id": 25,
+    "juegoId": "ocarina-of-time",
+    "usuario": "rafa_g",
+    "estrellas": 5,
+    "comentario": "Un clásico que aún se disfruta muchísimo. Los templos y la banda sonora son lo mejor de la saga.",
+    "fecha": "2026-09-03"
+  },
+  {
+    "id": 26,
+    "juegoId": "ocarina-of-time",
+    "usuario": "sara_moon",
+    "estrellas": 5,
+    "comentario": "Se entiende por qué todos hablan de este juego. Su historia todavía emociona.",
+    "fecha": "2026-10-09"
+  },
+  {
+    "id": 27,
+    "juegoId": "ocarina-of-time",
+    "usuario": "tomas_x",
+    "estrellas": 4,
+    "comentario": "Se nota la edad en algunos controles, pero la aventura sigue siendo fantástica.",
+    "fecha": "2026-11-05"
+  },
+  {
+    "id": 28,
+    "juegoId": "persona-3-reload",
+    "usuario": "ursula_p",
+    "estrellas": 5,
+    "comentario": "La historia y los personajes te atrapan desde el inicio. La música tiene muchísimo estilo.",
+    "fecha": "2026-08-25"
+  },
+  {
+    "id": 29,
+    "juegoId": "persona-3-reload",
+    "usuario": "vic_torres",
+    "estrellas": 5,
+    "comentario": "Combinar la vida escolar con los combates por turnos funciona de maravilla. Siempre quieres un día más.",
+    "fecha": "2026-09-27"
+  },
+  {
+    "id": 30,
+    "juegoId": "persona-3-reload",
+    "usuario": "wendy_gm",
+    "estrellas": 4,
+    "comentario": "Mejoró bastante en presentación. Hay momentos lentos, pero la trama lo compensa.",
+    "fecha": "2026-10-23"
+  },
+  {
+    "id": 31,
+    "juegoId": "persona-4-golden",
+    "usuario": "xime_r",
+    "estrellas": 5,
+    "comentario": "Un misterio con personajes muy queridos. Terminé encariñado con todo el pueblo.",
+    "fecha": "2026-09-06"
+  },
+  {
+    "id": 32,
+    "juegoId": "persona-4-golden",
+    "usuario": "yahir_k",
+    "estrellas": 5,
+    "comentario": "Pocas historias logran que le tomes tanto cariño a un grupo de amigos. La banda sonora es genial.",
+    "fecha": "2026-10-01"
+  },
+  {
+    "id": 33,
+    "juegoId": "persona-4-golden",
+    "usuario": "zoe_pixel",
+    "estrellas": 4,
+    "comentario": "Excelente trama y combates entretenidos, aunque el arranque va a un ritmo pausado.",
+    "fecha": "2026-10-28"
+  },
+  {
+    "id": 34,
+    "juegoId": "persona-5-royal",
+    "usuario": "abril_c",
+    "estrellas": 5,
+    "comentario": "El diseño visual de los menús es una obra de arte. Cada palacio se siente distinto y memorable.",
+    "fecha": "2026-08-31"
+  },
+  {
+    "id": 35,
+    "juegoId": "persona-5-royal",
+    "usuario": "bruno_dr",
+    "estrellas": 5,
+    "comentario": "Cientos de horas de contenido y todas valen la pena. La música se queda en la cabeza semanas.",
+    "fecha": "2026-09-23"
+  },
+  {
+    "id": 36,
+    "juegoId": "persona-5-royal",
+    "usuario": "camila_93",
+    "estrellas": 4,
+    "comentario": "Una aventura enorme con personajes carismáticos. Es larga, conviene tenerle paciencia.",
+    "fecha": "2026-11-02"
+  }
+]

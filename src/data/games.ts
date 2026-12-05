@@ -1,7 +1,7 @@
 export const games = [
 
     //OBJECT LITERALS (BACKKROOMS, DBD, HALLOWEEN, PHASMO, RE, SUB2 )
-    // ID, TITLE, TAGLINE, DESCRIPTION, RELEASEDATE, DEVELOPER, PUBLISHER, PRICE, SCORE, TAGS, FEATURES, VIDEO, COVER, GALLERY, INFLUENCERS
+    // ID, TITLE, TAGLINE, DESCRIPTION, RELEASEDATE, DEVELOPER, PUBLISHER, PRICE, DISCOUNT, SCORE, TAGS, FEATURES, VIDEO, COVER, GALLERY, INFLUENCERS
   {
     id: 'backrooms',
     category: 'terror',
@@ -12,7 +12,7 @@ export const games = [
     releaseDate: '12 de marzo del 2023',
     developer: 'Fancy Games',
     publisher: 'Fancy Games',
-    price: 'Mex$ 249.00',
+    price: 'MX $249.00',
     score: 94,
     tags: ['Terror', 'Supervivencia', 'Exploración', 'Un jugador'],
     features: [
@@ -43,7 +43,8 @@ export const games = [
     releaseDate: '14 de junio del 2016',
     developer: 'Behaviour Interactive',
     publisher: 'Behaviour Interactive',
-    price: 'Mex$ 399.00',
+    price: 'MX $399.00',
+    descuento: 20,
     score: 98,
     tags: ['Terror asimétrico', 'Multijugador', 'PvP', 'Cooperativo'],
     features: [
@@ -75,7 +76,7 @@ export const games = [
     releaseDate: '31 de octubre del 2021',
     developer: 'NightHouse Studio',
     publisher: 'NightHouse Studio',
-    price: 'Mex$ 349.00',
+    price: 'MX $349.00',
     score: 80,
     tags: ['Slasher', 'Terror', 'Un jugador', 'Historia'],
     features: [
@@ -106,7 +107,7 @@ export const games = [
     releaseDate: '18 de septiembre del 2020',
     developer: 'Kinetic Games',
     publisher: 'Kinetic Games',
-    price: 'Mex$ 179.00',
+    price: 'MX $179.00',
     score: 95,
     tags: ['Terror paranormal', 'Cooperativo', 'Investigación', 'Multijugador'],
     features: [
@@ -133,7 +134,7 @@ export const games = [
     releaseDate: '24 de marzo del 2023',
     developer: 'Capcom',
     publisher: 'Capcom',
-    price: 'Mex$ 899.00',
+    price: 'MX $899.00',
     score: 98,
     tags: ['Survival horror', 'Acción', 'Un jugador', 'Historia'],
     features: [
@@ -160,7 +161,7 @@ export const games = [
     releaseDate: '23 de enero del 2018',
     developer: 'Unknown Worlds Entertainment',
     publisher: 'Unknown Worlds Entertainment',
-    price: 'Mex$ 299.00',
+    price: 'MX $299.00',
     score: 90,
     tags: ['Exploración', 'Supervivencia', 'Mundo abierto', 'Un jugador'],
     features: [
@@ -193,7 +194,7 @@ export const games = [
     releaseDate: '13 de diciembre de 2002',
     developer: 'Nintendo EAD',
     publisher: 'Nintendo',
-    price: 'Mex$ 999.00',
+    price: 'MX $999.00',
     score: 92,
     tags: ['Aventura', 'Exploración', 'Un jugador', 'Zarpado marítimo', 'Puzzles'],
     features: [
@@ -224,7 +225,7 @@ export const games = [
     releaseDate: '3 de marzo del 2017',
     developer: 'Nintendo EPD',
     publisher: 'Nintendo',
-    price: 'Mex$ 999.00',
+    price: 'MX $999.00',
     score: 97,
     tags: ['Aventura', 'Mundo abierto', 'Un jugador', 'Exploración'],
     features: [
@@ -255,7 +256,8 @@ export const games = [
     releaseDate: '21 de noviembre de 1998',
     developer: 'Nintendo EAD',
     publisher: 'Nintendo',
-    price: 'Mex$ 999.00',
+    price: 'MX $999.00',
+    descuento: 60,
     score: 99,
     tags: ['Aventura', 'Viajes en el tiempo', 'Un jugador', 'Puzzles', 'Clásico'],
     features: [
@@ -288,7 +290,7 @@ export const games = [
     releaseDate: '2 de febrero del 2024',
     developer: 'Atlus',
     publisher: 'Atlus / Sega',
-    price: 'Mex$ 1,199.00',
+    price: 'MX $1,199.00',
     score: 92,
     tags: ['JRPG', 'Anime', 'Historia', 'Turnos'],
     features: [
@@ -319,7 +321,8 @@ export const games = [
     releaseDate: '19 de junio del 2020',
     developer: 'Atlus',
     publisher: 'Atlus / Sega',
-    price: 'Mex$ 399.00',
+    price: 'MX $399.00',
+    descuento: 75,
     score: 94,
     tags: ['JRPG', 'Misterio', 'Anime', 'Turnos'],
     features: [
@@ -350,7 +353,7 @@ export const games = [
     releaseDate: '31 de marzo del 2020',
     developer: 'Atlus',
     publisher: 'Atlus / Sega',
-    price: 'Mex$ 799.00',
+    price: 'MX $799.00',
     score: 95,
     tags: ['JRPG', 'Estilo', 'Anime', 'Turnos'],
     features: [
@@ -383,7 +386,7 @@ export const games = [
     releaseDate: '18 de febrero del 2027',
     developer: 'Atlus',
     publisher: 'Atlus / Sega',
-    price: 'Mex$ 1,499.00',
+    price: 'MX $1,499.00',
     tags: ['JRPG', 'Misterio', 'Anime', 'Turnos'],
     features: [
       'Remake integral con gráficos, interfaz y mecánicas renovadas para la era moderna',
@@ -413,7 +416,7 @@ export const games = [
     releaseDate: 'Próximamente',
     developer: 'Nintendo EAD',
     publisher: 'Nintendo',
-    price: 'Mex$ 999.00',
+    price: 'MX $999.00',
     tags: ['Aventura', 'Viajes en el tiempo', 'Un jugador', 'Remake'],
     features: [
       'Remake grafico completo manteniendo el diseño original de niveles',
@@ -429,6 +432,9 @@ export const games = [
     ],
     influencers: [],
   },
+  //-------------------------------------------------------------------------
+  //-----------------------Descuentos----------------------------------------
+  //-------------------------------------------------------------------------
 ]
 
 // funcion busca un juego por su id

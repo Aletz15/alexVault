@@ -2,7 +2,7 @@
 
 import {computed, ref} from 'vue'
 import type {JuegoCarrito} from '../interfaces/carrito.interface'
-import {totalCarrito} from '../data/carrito'
+import {totalCarrito, formatoMX} from '../data/carrito'
 
 const props = defineProps<{
     juegos: JuegoCarrito[]
@@ -66,7 +66,7 @@ function cerrar(){
 
                 <div class="cart__total">
                     <span>Total</span>
-                    <span>Mex$ {{ total.toFixed(2)}}</span>
+                    <span>{{ formatoMX(total) }}</span>
                 </div>
                 
                 <button class="modal__button" @click="comprar">Comprar</button>
@@ -221,4 +221,3 @@ function cerrar(){
   background: #76a314;
 }
 </style>
- 

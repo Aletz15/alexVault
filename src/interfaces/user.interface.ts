@@ -7,6 +7,7 @@ export interface User {
     correo: string
     numero: string
     contraseña: string
+    rol: 'admin' | 'usuario'
 }
 
 //omit solo omite el id, pero lo demas no

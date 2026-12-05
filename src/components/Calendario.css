@@ -1,0 +1,19 @@
+/* Colores del calendario para que combinen con la tienda (azul oscuro tipo Steam).
+   Es el mismo truco de la doc: sobrescribir las variables de la paleta.
+   Le agregué .calendario al selector para que gane sobre la paleta (más específico).
+   El fondo es semitransparente para que se vea el fondo de la página. */
+.calendario[data-color-scheme='dark'],
+.calendario [data-color-scheme='dark'] {
+  --fc-monarch-background: rgba(15, 20, 28, 0.55);
+  --fc-monarch-primary: #66c0f4;
+  --fc-monarch-primary-foreground: #0f141c;
+
+}
+
+/* Eventos que ya pasaron: se ven más tenues. No va en el .vue con scoped
+   porque los eventos los dibuja FullCalendar, fuera del alcance de scoped. */
+.evento-pasado {
+  /* Antes era opacity: 0.55, pero eso también apagaba el texto y se perdía sobre colores como el rojo.
+     Con filter se apaga el color del evento (más gris y más oscuro) y el texto se sigue leyendo */
+  filter: saturate(0.5) brightness(0.9);
+}
